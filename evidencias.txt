@@ -1,0 +1,134 @@
+==================================================================
+### 1. Listar todos os chamados
+$ curl http://localhost:8081/chamados
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[{"id":1,"titulo":"Impressora não imprime","solicitante":"Ana Souza","setor":"Financeiro","prioridade":"MEDIA","status":"ABERTO"},{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":4,"titulo":"Reset de senha do e-mail","solicitante":"Diego Rocha","setor":"Financeiro","prioridade":"BAIXA","status":"RESOLVIDO"},{"id":5,"titulo":"Impressora com papel atolado","solicitante":"Elaine Costa","setor":"Jurídico","prioridade":"BAIXA","status":"ABERTO"},{"id":6,"titulo":"Servidor de arquivos lento","solicitante":"Fábio Santos","setor":"TI","prioridade":"ALTA","status":"RESOLVIDO"},{"id":7,"titulo":"Instalação do pacote Office","solicitante":"Gabriela Alves","setor":"Marketing","prioridade":"MEDIA","status":"EM_ANDAMENTO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":9,"titulo":"Monitor piscando","solicitante":"Isabela Martins","setor":"Comercial","prioridade":"MEDIA","status":"RESOLVIDO"},{"id":10,"titulo":"Cabo de rede danificado","solicitante":"João Pereira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"},{"id":11,"titulo":"Teclado com teclas falhando","solicitante":"Karina Ribeiro","setor":"Marketing","prioridade":"BAIXA","status":"EM_ANDAMENTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"}]
+
+==================================================================
+### 2. Consultar chamado por ID
+$ curl http://localhost:8081/chamados/3
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"}
+
+==================================================================
+### 3. Consultar ID inexistente
+$ curl http://localhost:8081/chamados/999
+
+HTTP/1.1 404 
+
+
+
+==================================================================
+### 4. Filtrar por setor (maiúsculas)
+$ curl http://localhost:8081/chamados/setor?nome=FINANCEIRO
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[{"id":1,"titulo":"Impressora não imprime","solicitante":"Ana Souza","setor":"Financeiro","prioridade":"MEDIA","status":"ABERTO"},{"id":4,"titulo":"Reset de senha do e-mail","solicitante":"Diego Rocha","setor":"Financeiro","prioridade":"BAIXA","status":"RESOLVIDO"},{"id":10,"titulo":"Cabo de rede danificado","solicitante":"João Pereira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"}]
+
+==================================================================
+### 5. Filtrar por setor sem correspondência
+$ curl http://localhost:8081/chamados/setor?nome=logistica
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[]
+
+==================================================================
+### 6. Filtrar por prioridade
+$ curl http://localhost:8081/chamados/prioridade?nivel=alta
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":6,"titulo":"Servidor de arquivos lento","solicitante":"Fábio Santos","setor":"TI","prioridade":"ALTA","status":"RESOLVIDO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"}]
+
+==================================================================
+### 7. Buscar pelo título
+$ curl http://localhost:8081/chamados/busca?texto=Impressora
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[{"id":1,"titulo":"Impressora não imprime","solicitante":"Ana Souza","setor":"Financeiro","prioridade":"MEDIA","status":"ABERTO"},{"id":5,"titulo":"Impressora com papel atolado","solicitante":"Elaine Costa","setor":"Jurídico","prioridade":"BAIXA","status":"ABERTO"}]
+
+==================================================================
+### 8. Buscar pelo título sem correspondência
+$ curl http://localhost:8081/chamados/busca?texto=projetor
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[]
+
+==================================================================
+### 9. Listar chamados críticos
+$ curl http://localhost:8081/chamados/criticos
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"}]
+
+==================================================================
+### 10. Resumo por status
+$ curl http://localhost:8081/chamados/resumo
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+{"abertos":4,"emAndamento":5,"resolvidos":3,"total":12}
+
+==================================================================
+### 11. Cadastrar novo chamado
+$ curl -X POST http://localhost:8081/chamados -H Content-Type: application/json -d {"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}
+
+HTTP/1.1 201 
+Content-Type: application/json
+
+{"id":13,"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}
+
+==================================================================
+### 12. Verificar chamado cadastrado
+$ curl http://localhost:8081/chamados/13
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+{"id":13,"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}
+
+==================================================================
+### 13. Resumo após o cadastro
+$ curl http://localhost:8081/chamados/resumo
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+{"abertos":5,"emAndamento":5,"resolvidos":3,"total":13}
+
+==================================================================
+### 14. Críticos após o cadastro
+$ curl http://localhost:8081/chamados/criticos
+
+HTTP/1.1 200 
+Content-Type: application/json
+
+[{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":13,"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}]
+
+==================================================================
+### 15. Cadastro inválido (sem título)
+$ curl -X POST http://localhost:8081/chamados -H Content-Type: application/json -d {"solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"BAIXA"}
+
+HTTP/1.1 400 
+Content-Type: application/json
+
+{"status":400,"erro":"Campos obrigatórios: titulo, solicitante, setor e prioridade"}
+
