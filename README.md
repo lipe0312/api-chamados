@@ -2,10 +2,8 @@
 
 Trabalho 01 da disciplina **Linguagens para Aplicação Comercial** (UFBA, 2026.2) — Prof. Joselito Júnior.
 
-**Integrantes:**
-- _Nome completo do integrante 1_
-- _Nome completo do integrante 2_
-- _Nome completo do integrante 3_
+**Integrante:**
+- Filipe Santana
 
 API REST desenvolvida em **Java + Spring Boot** para registrar, consultar e acompanhar chamados de suporte técnico (computadores, impressoras, redes e contas de acesso). Os dados ficam **em memória**, em uma coleção Java.
 
