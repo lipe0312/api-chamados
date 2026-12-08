@@ -1,4 +1,4 @@
-package br.ufba.matc76.chamados.model;
+package br.ufba.matc76.chamados.dto;
 
 public record Resumo(
     long abertos,
