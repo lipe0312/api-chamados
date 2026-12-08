@@ -4,6 +4,8 @@ $ curl http://localhost:8081/chamados
 
 HTTP/1.1 200 
 Content-Type: application/json
+Content-Length: 1608
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 [{"id":1,"titulo":"Impressora não imprime","solicitante":"Ana Souza","setor":"Financeiro","prioridade":"MEDIA","status":"ABERTO"},{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":4,"titulo":"Reset de senha do e-mail","solicitante":"Diego Rocha","setor":"Financeiro","prioridade":"BAIXA","status":"RESOLVIDO"},{"id":5,"titulo":"Impressora com papel atolado","solicitante":"Elaine Costa","setor":"Jurídico","prioridade":"BAIXA","status":"ABERTO"},{"id":6,"titulo":"Servidor de arquivos lento","solicitante":"Fábio Santos","setor":"TI","prioridade":"ALTA","status":"RESOLVIDO"},{"id":7,"titulo":"Instalação do pacote Office","solicitante":"Gabriela Alves","setor":"Marketing","prioridade":"MEDIA","status":"EM_ANDAMENTO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":9,"titulo":"Monitor piscando","solicitante":"Isabela Martins","setor":"Comercial","prioridade":"MEDIA","status":"RESOLVIDO"},{"id":10,"titulo":"Cabo de rede danificado","solicitante":"João Pereira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"},{"id":11,"titulo":"Teclado com teclas falhando","solicitante":"Karina Ribeiro","setor":"Marketing","prioridade":"BAIXA","status":"EM_ANDAMENTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"}]
 
@@ -13,6 +15,8 @@ $ curl http://localhost:8081/chamados/3
 
 HTTP/1.1 200 
 Content-Type: application/json
+Content-Length: 131
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 {"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"}
 
@@ -21,8 +25,11 @@ Content-Type: application/json
 $ curl http://localhost:8081/chamados/999
 
 HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
-
+{"status":404,"erro":"Chamado não encontrado"}
 
 ==================================================================
 ### 4. Filtrar por setor (maiúsculas)
@@ -30,105 +37,181 @@ $ curl http://localhost:8081/chamados/setor?nome=FINANCEIRO
 
 HTTP/1.1 200 
 Content-Type: application/json
+Content-Length: 408
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 [{"id":1,"titulo":"Impressora não imprime","solicitante":"Ana Souza","setor":"Financeiro","prioridade":"MEDIA","status":"ABERTO"},{"id":4,"titulo":"Reset de senha do e-mail","solicitante":"Diego Rocha","setor":"Financeiro","prioridade":"BAIXA","status":"RESOLVIDO"},{"id":10,"titulo":"Cabo de rede danificado","solicitante":"João Pereira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"}]
 
 ==================================================================
-### 5. Filtrar por setor sem correspondência
-$ curl http://localhost:8081/chamados/setor?nome=logistica
-
-HTTP/1.1 200 
-Content-Type: application/json
-
-[]
-
-==================================================================
-### 6. Filtrar por prioridade
+### 5. Filtrar por prioridade
 $ curl http://localhost:8081/chamados/prioridade?nivel=alta
 
 HTTP/1.1 200 
 Content-Type: application/json
+Content-Length: 642
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 [{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":6,"titulo":"Servidor de arquivos lento","solicitante":"Fábio Santos","setor":"TI","prioridade":"ALTA","status":"RESOLVIDO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"}]
 
 ==================================================================
-### 7. Buscar pelo título
-$ curl http://localhost:8081/chamados/busca?texto=Impressora
+### 6. Buscar pelo título
+$ curl http://localhost:8081/chamados/busca?texto=impressora
 
 HTTP/1.1 200 
 Content-Type: application/json
+Content-Length: 268
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 [{"id":1,"titulo":"Impressora não imprime","solicitante":"Ana Souza","setor":"Financeiro","prioridade":"MEDIA","status":"ABERTO"},{"id":5,"titulo":"Impressora com papel atolado","solicitante":"Elaine Costa","setor":"Jurídico","prioridade":"BAIXA","status":"ABERTO"}]
 
 ==================================================================
-### 8. Buscar pelo título sem correspondência
-$ curl http://localhost:8081/chamados/busca?texto=projetor
-
-HTTP/1.1 200 
-Content-Type: application/json
-
-[]
-
-==================================================================
-### 9. Listar chamados críticos
+### 7. Listar chamados críticos
 $ curl http://localhost:8081/chamados/criticos
 
 HTTP/1.1 200 
 Content-Type: application/json
+Content-Length: 511
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 [{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"}]
 
 ==================================================================
-### 10. Resumo por status
+### 8. Resumo por status
 $ curl http://localhost:8081/chamados/resumo
 
 HTTP/1.1 200 
 Content-Type: application/json
+Content-Length: 55
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 {"abertos":4,"emAndamento":5,"resolvidos":3,"total":12}
 
 ==================================================================
-### 11. Cadastrar novo chamado
-$ curl -X POST http://localhost:8081/chamados -H Content-Type: application/json -d {"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}
+### 9. Cadastrar novo chamado
+$ curl -X POST http://localhost:8081/chamados -H Content-Type: application/json -d {"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA"}
 
 HTTP/1.1 201 
+Location: /chamados/13
 Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 14:09:05 GMT
 
 {"id":13,"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}
-
 ==================================================================
-### 12. Verificar chamado cadastrado
-$ curl http://localhost:8081/chamados/13
-
-HTTP/1.1 200 
-Content-Type: application/json
-
-{"id":13,"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}
-
-==================================================================
-### 13. Resumo após o cadastro
-$ curl http://localhost:8081/chamados/resumo
-
-HTTP/1.1 200 
-Content-Type: application/json
-
-{"abertos":5,"emAndamento":5,"resolvidos":3,"total":13}
-
-==================================================================
-### 14. Críticos após o cadastro
-$ curl http://localhost:8081/chamados/criticos
-
-HTTP/1.1 200 
-Content-Type: application/json
-
-[{"id":2,"titulo":"Computador não liga","solicitante":"Bruno Lima","setor":"RH","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":3,"titulo":"Sem acesso à rede Wi-Fi","solicitante":"Carla Mendes","setor":"Comercial","prioridade":"ALTA","status":"ABERTO"},{"id":8,"titulo":"Conta de acesso bloqueada","solicitante":"Henrique Dias","setor":"RH","prioridade":"ALTA","status":"ABERTO"},{"id":12,"titulo":"VPN não conecta","solicitante":"Lucas Ferreira","setor":"TI","prioridade":"ALTA","status":"EM_ANDAMENTO"},{"id":13,"titulo":"Impressora sem toner","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"ALTA","status":"ABERTO"}]
-
-==================================================================
-### 15. Cadastro inválido (sem título)
+### 10. Cadastro inválido (sem título)
 $ curl -X POST http://localhost:8081/chamados -H Content-Type: application/json -d {"solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"BAIXA"}
 
 HTTP/1.1 400 
 Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 14:09:05 GMT
+Connection: close
 
-{"status":400,"erro":"Campos obrigatórios: titulo, solicitante, setor e prioridade"}
+{"timestamp":"2026-12-08T14:09:05.920Z","status":400,"error":"Bad Request","path":"/chamados"}
+
+==================================================================
+### 11. Atualizar o chamado 13
+$ curl -X PUT http://localhost:8081/chamados/13 -H Content-Type: application/json -d {"titulo":"Impressora sem toner no 2º andar","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"}
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 152
+Date: Tue, 08 Dec 2026 14:09:05 GMT
+
+{"id":13,"titulo":"Impressora sem toner no 2º andar","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"}
+
+==================================================================
+### 12. Consultar o chamado 13 após a atualização
+$ curl http://localhost:8081/chamados/13
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 152
+Date: Tue, 08 Dec 2026 14:09:05 GMT
+
+{"id":13,"titulo":"Impressora sem toner no 2º andar","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"}
+
+==================================================================
+### 13. Atualizar ID inexistente
+$ curl -X PUT http://localhost:8081/chamados/999 -H Content-Type: application/json -d {"titulo":"Teste","solicitante":"Teste","setor":"TI","prioridade":"BAIXA"}
+
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 14:09:05 GMT
+
+{"status":404,"erro":"Chamado não encontrado"}
+
+==================================================================
+### 14. Excluir o chamado 5
+$ curl -X DELETE http://localhost:8081/chamados/5
+
+HTTP/1.1 204 
+Date: Tue, 08 Dec 2026 14:09:05 GMT
+
+
+
+==================================================================
+### 15. Consultar o chamado 5 após a exclusão
+$ curl http://localhost:8081/chamados/5
+
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 14:09:05 GMT
+
+{"status":404,"erro":"Chamado não encontrado"}
+
+==================================================================
+### 16. Excluir ID inexistente
+$ curl -X DELETE http://localhost:8081/chamados/999
+
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 14:09:05 GMT
+
+{"status":404,"erro":"Chamado não encontrado"}
+
+==================================================================
+### 17. Resumo após as alterações
+$ curl http://localhost:8081/chamados/resumo
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 55
+Date: Tue, 08 Dec 2026 14:09:06 GMT
+
+{"abertos":3,"emAndamento":6,"resolvidos":3,"total":12}
+
+==================================================================
+### 18. Persistência: aplicação encerrada e iniciada novamente
+$ (Ctrl+C) e ./mvnw spring-boot:run
+
+$ curl http://localhost:8081/chamados/13
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 152
+Date: Tue, 08 Dec 2026 14:09:24 GMT
+
+{"id":13,"titulo":"Impressora sem toner no 2º andar","solicitante":"Marina Oliveira","setor":"Financeiro","prioridade":"MEDIA","status":"EM_ANDAMENTO"}
+
+$ curl http://localhost:8081/chamados/5
+
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 14:09:24 GMT
+
+{"erro":"Chamado não encontrado","status":404}
+
+$ curl http://localhost:8081/chamados/resumo
+
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 55
+Date: Tue, 08 Dec 2026 14:09:24 GMT
+
+{"abertos":3,"emAndamento":6,"resolvidos":3,"total":12}
 
